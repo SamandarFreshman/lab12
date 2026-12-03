@@ -1,0 +1,115 @@
+{
+  "results": [
+    {
+      "gender": "female",
+      "name": {
+        "title": "Ms",
+        "first": "Amelia",
+        "last": "Clarke"
+      },
+      "location": {
+        "city": "Leeds",
+        "country": "United Kingdom",
+        "postcode": "LS1 1AA",
+        "coordinates": {
+          "latitude": "-69.8246",
+          "longitude": "42.1234"
+        }
+      },
+      "email": "amelia.clarke@example.com",
+      "login": {
+        "uuid": "lab12-person-1"
+      },
+      "dob": {
+        "date": "1996-05-12T10:00:00.000Z",
+        "age": 30
+      },
+      "phone": "01234-567890",
+      "id": {
+        "name": "ID",
+        "value": "123456"
+      },
+      "picture": {
+        "large": "https://randomuser.me/api/portraits/women/1.jpg",
+        "thumbnail": "https://randomuser.me/api/portraits/thumb/women/1.jpg"
+      },
+      "nat": "GB"
+    },
+    {
+      "gender": "male",
+      "name": {
+        "title": "Ms",
+        "first": "Lucas",
+        "last": "Bernard"
+      },
+      "location": {
+        "city": "Lyon",
+        "country": "France",
+        "postcode": 69001,
+        "coordinates": {
+          "latitude": "-69.8246",
+          "longitude": "42.1234"
+        }
+      },
+      "email": "lucas.bernard@example.com",
+      "login": {
+        "uuid": "lab12-person-2"
+      },
+      "dob": {
+        "date": "1996-05-12T10:00:00.000Z",
+        "age": 30
+      },
+      "phone": "01234-567890",
+      "id": {
+        "name": "ID",
+        "value": "123456"
+      },
+      "picture": {
+        "large": "https://randomuser.me/api/portraits/women/2.jpg",
+        "thumbnail": "https://randomuser.me/api/portraits/thumb/women/2.jpg"
+      },
+      "nat": "FR"
+    },
+    {
+      "gender": "female",
+      "name": {
+        "title": "Ms",
+        "first": "Emma",
+        "last": "Jensen"
+      },
+      "location": {
+        "city": "Aarhus",
+        "country": "Denmark",
+        "postcode": 8000,
+        "coordinates": {
+          "latitude": "-69.8246",
+          "longitude": "42.1234"
+        }
+      },
+      "email": "emma.jensen@example.com",
+      "login": {
+        "uuid": "lab12-person-3"
+      },
+      "dob": {
+        "date": "1996-05-12T10:00:00.000Z",
+        "age": 30
+      },
+      "phone": "01234-567890",
+      "id": {
+        "name": "ID",
+        "value": null
+      },
+      "picture": {
+        "large": "https://randomuser.me/api/portraits/women/3.jpg",
+        "thumbnail": "https://randomuser.me/api/portraits/thumb/women/3.jpg"
+      },
+      "nat": "DK"
+    }
+  ],
+  "info": {
+    "seed": "lab12",
+    "results": 3,
+    "page": 1,
+    "version": "1.4"
+  }
+}
