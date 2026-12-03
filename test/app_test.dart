@@ -45,7 +45,10 @@ void main() {
     expect(find.text('Person details'), findsOneWidget);
     expect(find.text('amelia.clarke@example.com'), findsOneWidget);
     await tester.tap(find.byTooltip('Save favourite')); await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.text('Edit note'), 200);
+    await tester.dragUntilVisible(
+      find.text('Edit note').hitTestable(),
+      find.byType(ListView), const Offset(0, -200));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Edit note')); await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), 'Meet at the library');
     await tester.tap(find.text('Save')); await tester.pumpAndSettle();

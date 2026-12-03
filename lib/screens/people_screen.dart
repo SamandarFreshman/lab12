@@ -25,12 +25,14 @@ class PeopleScreen extends StatelessWidget {
       PeopleLoaded() => RefreshIndicator(onRefresh: context.read<PeopleCubit>().refresh,
         child: ListView.builder(physics: const AlwaysScrollableScrollPhysics(),
           itemCount: state.people.length + 2, itemBuilder: (context, index) {
-            if (index == 0) return Padding(padding: const EdgeInsets.fromLTRB(20, 20, 20, 12),
+            if (index == 0) {
+              return Padding(padding: const EdgeInsets.fromLTRB(20, 20, 20, 12),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text('Meet someone new', style: Theme.of(context).textTheme.headlineMedium),
                 const SizedBox(height: 6), const Text('Pull down for a fresh collection of people.'),
                 if (state.people.isEmpty) const Padding(padding: EdgeInsets.only(top: 20), child: Text('No people found. Try other nationalities.')),
               ]));
+            }
             if (index <= state.people.length) return PersonTile(person: state.people[index - 1]);
             return Padding(padding: const EdgeInsets.all(24), child: Column(children: [
               if (state.error != null) Padding(padding: const EdgeInsets.only(bottom: 12), child: Text(state.error!)),

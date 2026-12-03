@@ -29,18 +29,21 @@ void main() {
     expect: () => [isA<PeopleLoading>(), isA<PeopleLoaded>().having((s) => s.people.length, 'count', 3)]);
   test('loadMore prevents concurrent duplicate requests and keeps data on failure', () async {
     var requests = 0;
+    final requestStarted = Completer<void>();
     final pending = Completer<http.Response>();
     final api = PeopleApi(client: MockClient((request) async {
       requests++;
       if (requests == 1) return http.Response(fixtureBody(), 200);
       expect(request.url.queryParameters['page'], '2');
       expect(request.url.queryParameters['seed'], 'lab12');
+      requestStarted.complete();
       return pending.future;
     }));
     final cubit = PeopleCubit(api, store);
     addTearDown(api.close); addTearDown(cubit.close);
     await cubit.load();
     final more = cubit.loadMore();
+    await requestStarted.future;
     await cubit.loadMore();
     expect(requests, 2);
     pending.complete(http.Response('failed', 500));

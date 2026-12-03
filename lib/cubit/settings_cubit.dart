@@ -19,8 +19,10 @@ class SettingsCubit extends Cubit<Settings> {
       nationalities: state.nationalities, saving: true));
     String? error;
     try { await action(); } catch (_) { error = 'Could not save settings. Please try again.'; }
-    if (!isClosed) emit(Settings(darkMode: _store.darkMode, pageSize: _store.pageSize,
-      nationalities: _store.nationalities, error: error));
+    if (!isClosed) {
+      emit(Settings(darkMode: _store.darkMode, pageSize: _store.pageSize,
+        nationalities: _store.nationalities, error: error));
+    }
   }
   Future<void> setDarkMode(bool value) => _change(() => _store.setDarkMode(value));
   Future<void> setPageSize(int value) => _change(() => _store.setPageSize(value));
